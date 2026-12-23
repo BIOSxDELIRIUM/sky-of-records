@@ -50,5 +50,4 @@ jobs:
           gh release edit "$day" --latest --notes-file notes.txt
           gh release upload "$day" --clobber out/sky-en.mp4 out/sky-ru.mp4 out/poster.jpg out/day.json out/sky_day.js
           python3 tools/log_day.py "$day" out/day.json
-          git config user.name "BIOSxDELIRIUM"; git config user.email "329351929+BIOSxDELIRIUM@users.noreply.github.com"
-          git add days.csv; git diff --cached --quiet || { git commit -q -m "The sky of $day"; git pull -q --rebase; git push -q; }
+          git diff --quiet days.csv || gh api -X PUT "repos/$GITHUB_REPOSITORY/contents/days.csv" -f message="The sky of $day" -f content="$(base64 -w0 days.csv)" -f sha="$(git rev-parse HEAD:days.csv)" --jq .commit.sha
