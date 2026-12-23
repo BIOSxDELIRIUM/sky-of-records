@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+message: "If you use this visualization or its source code, please cite this project and acknowledge the underlying Heilbronn record table."
+title: "The Sky of Records: Visualizing the Heilbronn Triangle Problem"
+type: software
+authors:
+  - name: "BIOS × Delirium Research Lab"
+repository-code: "https://github.com/BIOSxDELIRIUM/sky-of-records"
+url: "https://biosxdelirium.github.io/sky-of-records/"
+abstract: "A visualization of changing best-known configurations in the public Heilbronn triangle problem table, distinguishing records from results proved optimal."
+keywords:
+  - Heilbronn triangle problem
+  - discrete geometry
+  - scientific visualization
+  - reproducible research
+references:
+  - type: website
+    title: "Heilbronn triangle problem record tables"
+    authors:
+      - family-names: Stead
+        given-names: Tej
+    url: "https://math.tejstead.com/heilbronn"
