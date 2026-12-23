@@ -1,0 +1,54 @@
+name: film
+on:
+  schedule:
+    - cron: '20 4 * * *'
+  workflow_dispatch:
+  push:
+    branches: ['try-*']            # a branch try-... draws frames and films, but publishes nothing
+permissions:
+  contents: read
+concurrency:
+  group: film-${{ github.ref }}
+jobs:
+  film:
+    runs-on: macos-15              # draws on the GPU of the machine
+    timeout-minutes: 90
+    env:
+      HOMEBREW_NO_AUTO_UPDATE: 1
+    steps:
+      - uses: actions/checkout@v7
+      - run: npm install --no-audit --no-fund
+      - run: python3 -m venv .venv && .venv/bin/pip -q install numpy && .venv/bin/python tools/day_data.py
+      - run: node tools/render.mjs frames out/frames
+      - run: which ffmpeg || brew install -q ffmpeg
+      - run: for l in en ru; do node tools/render.mjs film out/sky-$l.mp4 --lang $l; done
+      - run: ffmpeg -v error -y -ss 6.9 -i out/sky-en.mp4 -frames:v 1 -q:v 3 out/poster.jpg && cp data/day.json data/sky_day.js out/
+      - uses: actions/upload-artifact@v7
+        with:
+          name: sky
+          path: out
+          retention-days: 7
+  publish:
+    needs: film
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v8
+        with:
+          name: sky
+          path: out
+      - run: |
+          day=$(python3 -c "import json; print(json.load(open('out/day.json'))['to'][:10])")
+          python3 -c "import json; print(json.load(open('out/day.json'))['en'])" > notes.txt
+          gh release view "$day" > /dev/null 2>&1 || gh release create "$day" --title "$day" --notes-file notes.txt
+          gh release edit "$day" --latest --notes-file notes.txt
+          gh release upload "$day" --clobber out/sky-en.mp4 out/sky-ru.mp4 out/poster.jpg out/day.json out/sky_day.js
+          python3 tools/log_day.py "$day" out/day.json
+          git config user.name "BIOSxDELIRIUM"; git config user.email "329351929+BIOSxDELIRIUM@users.noreply.github.com"
+          git add days.csv; git diff --cached --quiet || { git commit -q -m "The sky of $day"; git pull -q --rebase; git push -q; }

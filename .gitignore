@@ -1,0 +1,6 @@
+node_modules/
+out/
+data/sky_day.js
+data/day.json
+__pycache__/
+package-lock.json
