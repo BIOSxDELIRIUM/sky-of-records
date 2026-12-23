@@ -3,11 +3,11 @@
 [![the last 24 hours](https://biosxdelirium.github.io/sky-of-records/poster.jpg)](https://biosxdelirium.github.io/sky-of-records/)
 
 Every star is a record in the public [Heilbronn table](https://math.tejstead.com/heilbronn) that our lab holds or lost during the last 24 hours.
-A star lights up when our AI agent takes the record. It burns out when somebody finds a better arrangement. The big number is how many are ours at that moment.
+A star lights up when our AI agent takes the record. It burns out when somebody finds a better arrangement. If we take the record back, a new star lights up. The big number is how many are ours at that moment.
 
 Then the camera falls into the middle. The rings there stay lit: they stand for results that nobody can beat, because they are proven optimal.
 
-A new film is made every morning by a [scheduled job](.github/workflows/film.yml) from the public history of the table. Nobody picks what goes in. A bad day is shown just like a good one.
+A new film is made every morning by a [scheduled job](.github/workflows/film.yml) from the public history of the table. Nobody picks which records go in. A bad day is shown just like a good one.
 
 - [the sky right now](https://biosxdelirium.github.io/sky-of-records/) (needs a browser with WebGL2; add `?lang=ru` for Russian)
 - [today's film](https://biosxdelirium.github.io/sky-of-records/sky-en.mp4), all films are in [releases](https://github.com/BIOSxDELIRIUM/sky-of-records/releases)
@@ -36,14 +36,14 @@ All four proofs use a computer, and none has been peer-reviewed yet. Each link h
 ## Make it yourself
 
 ```
-npm install
+npm ci
 pip install numpy
 python3 tools/day_data.py                 # the last 24 hours of the table
 node tools/render.mjs film sky.mp4        # needs Google Chrome and ffmpeg
 python3 -m http.server                    # or open http://localhost:8000
 ```
 
-The position of a star along the spiral arms means nothing. The order in which stars light up and burn out is real, and so are the shapes: each constellation is an actual arrangement of points from the table. A right-triangular region is drawn as an equilateral triangle, and a convex region is stretched by an affine map until it looks round; neither changes which arrangement is best.
+The position of a star along the spiral arms means nothing. The order in which stars light up and burn out is real, and so are the shapes: each constellation is an actual arrangement of points from the table. A right-triangular region is drawn as an equilateral triangle. In the convex case the region is the hull of the points, stretched by an affine map until it looks round. Neither changes which arrangement is best.
 
 ## Credits
 

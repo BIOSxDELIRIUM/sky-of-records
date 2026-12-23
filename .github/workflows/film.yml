@@ -17,7 +17,7 @@ jobs:
       HOMEBREW_NO_AUTO_UPDATE: 1
     steps:
       - uses: actions/checkout@v7
-      - run: npm install --no-audit --no-fund
+      - run: npm ci --no-audit --no-fund
       - run: python3 -m venv .venv && .venv/bin/pip -q install numpy && .venv/bin/python tools/day_data.py
       - run: node tools/render.mjs frames out/frames
       - run: which ffmpeg || brew install -q ffmpeg
