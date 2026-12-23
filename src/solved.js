@@ -1,5 +1,5 @@
 // Results that nobody can beat, because they are proven optimal. Each has a public proof and a check anyone can run; none has been peer-reviewed yet.
-// Add a line and the second number in the daily film grows. A line leaves only if an error is found.
+// Add a line and the second number in the daily film grows. A line is removed only if an error is found.
 window.SOLVED = [
   ['The best 50 four-dimensional subspaces of R^9: squared chordal distance 20/9', 'https://github.com/BIOSxDELIRIUM/records-and-proofs/tree/main/orthoplex'],
   ['The best 70 four-dimensional subspaces of R^11: squared chordal distance 28/11', 'https://github.com/BIOSxDELIRIUM/records-and-proofs/tree/main/orthoplex'],
