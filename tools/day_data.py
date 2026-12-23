@@ -112,6 +112,7 @@ def held(commit):
 
 # A film with a wrong number must not come out: both ends of the day are counted a second time, without the history.
 before = git('log', '--first-parent', '-1', '--format=%H', f'--before={iso(start)}').decode().strip()
+assert before, 'the history does not reach back to the start of the day'
 assert (rows, now) == held('HEAD') and len(out) - lit == held(before)[1], (rows, now, held('HEAD'), len(out) - lit, held(before))
 solved = len(re.findall(r"^  \['", (DATA.parent / 'src/solved.js').read_text(), re.M))
 (DATA / 'sky_day.js').write_text('window.SKY=' + json.dumps({'from': iso(start), 'asof': iso(end), 'total': rows, 'rec': out}, separators=(',', ':')))
@@ -122,10 +123,10 @@ def ru(n, one, few, many):
 
 
 day = {'from': iso(start), 'to': iso(end), 'at_start': len(out) - lit, 'taken': lit, 'lost': lost, 'now': now, 'rows': rows, 'solved': solved}
-day['en'] = (f"Our sky, the last 24 hours.\n\nEach star is a record in the public Heilbronn table. In this time our AI agent took {lit or 'none'}. {lost or 'None'} of our stars {'was' if lost == 1 else 'were'} beaten and went out. "
+day['en'] = (f"Our sky, the last 24 hours.\n\nEach star is a record in the public Heilbronn table. In these 24 hours our AI agent set {lit or 'no'} new record{'' if lit == 1 else 's'}. {lost or 'None'} of ours {'was' if lost == 1 else 'were'} beaten{' and went out' if lost else ''}. "
              f"Right now {now} of the {rows} records {'is' if now == 1 else 'are'} ours.\n\nThe rings at the end stay lit. They stand for {solved} results that nobody can beat, because they are proven optimal. The proofs are public, not peer-reviewed yet.\n\n"
              "Table: math.tejstead.com/heilbronn\nHow the film is made: github.com/BIOSxDELIRIUM/sky-of-records")
-day['ru'] = (f"Наше небо за сутки.\n\nКаждая звезда это рекорд в открытой таблице Хейльбронна. Зажёг наш ИИ-агент: {lit}. Перебили у нас и погасло: {lost}. "
+day['ru'] = (f"Наше небо за сутки.\n\nКаждая звезда это рекорд в открытой таблице Хейльбронна. За эти сутки наш ИИ-агент поставил {lit} {ru(lit, 'новый рекорд', 'новых рекорда', 'новых рекордов')}. Перебили у нас и погасло: {lost}. "
              f"Горит сейчас: {now} из {rows}.\n\nКольца в конце не гаснут. Это {solved} {ru(solved, 'результат, который', 'результата, которые', 'результатов, которые')} нельзя побить: доказано, что лучше не бывает. Доказательства открыты, рецензии ещё не было.\n\n"
              "Таблица: math.tejstead.com/heilbronn\nКак сделан фильм: github.com/BIOSxDELIRIUM/sky-of-records")
 (DATA / 'day.json').write_text(json.dumps(day, ensure_ascii=False, indent=1))

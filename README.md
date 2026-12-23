@@ -30,8 +30,8 @@ A record in this table is not a theorem. It stands until someone does better, of
 | [the smallest covering array with 8 columns, 4 symbols, strength 2](https://github.com/BIOSxDELIRIUM/can-2-8-4) | 22 rows |
 | [the most balanced Latin rectangles 2 × 14, 2 × 15 and 3 × 10](https://github.com/BIOSxDELIRIUM/balanced-latin-rectangles) | imbalance 268, 344⅔ and 80 |
 
-The rings in the film are the 50 subspaces of the first line: each ring is the shadow of the unit ball of one of them.
-All four proofs use a computer, and none has been peer-reviewed yet. Each link has a check that anyone can run.
+The rings in the film are the 50 subspaces of the first row: each ring is the shadow of the unit ball of one of them.
+All four proofs use a computer, and none has been peer-reviewed yet. Each link has a verifier that anyone can run.
 
 ## Make it yourself
 
