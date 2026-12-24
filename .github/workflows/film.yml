@@ -11,16 +11,14 @@ concurrency:
   group: film-${{ github.ref }}
 jobs:
   film:
-    runs-on: macos-15              # draws on the GPU of the machine
-    timeout-minutes: 90
-    env:
-      HOMEBREW_NO_AUTO_UPDATE: 1
+    runs-on: ubuntu-latest         # no GPU: a frame takes seconds, both films over an hour
+    timeout-minutes: 300
     steps:
       - uses: actions/checkout@v7
       - run: npm ci --no-audit --no-fund
       - run: python3 -m venv .venv && .venv/bin/pip -q install numpy && .venv/bin/python tools/day_data.py
       - run: node tools/render.mjs frames out/frames
-      - run: which ffmpeg || brew install -q ffmpeg
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg > /dev/null
       - run: for l in en ru; do node tools/render.mjs film out/sky-$l.mp4 --lang $l; done
       - run: ffmpeg -v error -y -ss 6.9 -i out/sky-en.mp4 -frames:v 1 -q:v 3 out/poster.jpg && cp data/day.json data/sky_day.js out/
       - uses: actions/upload-artifact@v7
